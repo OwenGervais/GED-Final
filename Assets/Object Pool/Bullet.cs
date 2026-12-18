@@ -9,11 +9,13 @@ namespace Patterns.Optimization.ObjectPool
 
         private ObjectPool _pool;
         private float _timer;
+        private string _tag;
 
         public void Init(ObjectPool objectPool)
         {
             _pool = objectPool;
             _timer = _lifeTime;
+            _tag = gameObject.tag;
         }
 
         private void Update()

@@ -26,6 +26,8 @@ namespace Patterns.Optimization.ObjectPool
 
                 bullet.GetComponent<Bullet>().Init(_bulletPool);
 
+                bullet.tag = $"{gameObject.tag} Bullet";
+
                 ScoreManager.Instance.UpdateScore(10);
 
                 _timer = _fireRate;

@@ -1,26 +1,40 @@
 using UnityEngine;
 
-public class Player : MonoBehaviour
+namespace Patterns.Behavioral.Observer
 {
-    [SerializeField] private float speed = 1.5f;
-    private Rigidbody2D rb;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class Player : MonoBehaviour
     {
-        rb = GetComponent<Rigidbody2D>();
-    }
+        [SerializeField] private float speed = 1.5f;
+        private Rigidbody2D rb;
 
-    // Update is called once per frame
-    void Update()
-    {
-        Vector2 movement = new Vector2(Input.GetAxisRaw("Horizontal"), 0);
+        [SerializeField] private PlayerLives _playerLives;
 
-        movement.Normalize();
+        // Start is called once before the first execution of Update after the MonoBehaviour is created
+        void Start()
+        {
+            rb = GetComponent<Rigidbody2D>();
+        }
 
-        movement = new Vector3(movement.x * speed, 0f, 0f);
+        // Update is called once per frame
+        void Update()
+        {
+            Vector2 movement = new Vector2(Input.GetAxisRaw("Horizontal") * speed, 0);
 
-        rb.linearVelocity = movement;
+            rb.linearVelocity = movement;
 
+            transform.position = new Vector2(Mathf.Clamp(transform.position.x, -3.5f, 3.5f), transform.position.y);
+
+        }
+
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            if (collision.gameObject.CompareTag("Enemy Bullet"))
+            {
+                if (_playerLives != null)
+                {
+                    _playerLives.TakeDamage();
+                }
+            }
+        }
     }
 }
