@@ -36,5 +36,13 @@ namespace Patterns.Behavioral.Observer
             soundToPlay.start();
             soundToPlay.release();
         }
+
+        public void PlayFireSound()
+        {
+            EventInstance soundToPlay = RuntimeManager.CreateInstance(_fireSound);
+            soundToPlay.set3DAttributes(RuntimeUtils.To3DAttributes(transform.position));
+            soundToPlay.start();
+            soundToPlay.release();
+        }
     }
 }

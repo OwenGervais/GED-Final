@@ -1,3 +1,4 @@
+using Patterns.Behavioral.Observer;
 using Patterns.Creational.Singleton;
 using UnityEngine;
 
@@ -5,6 +6,8 @@ namespace Patterns.Optimization.ObjectPool
 {
     public class Gun : MonoBehaviour
     {
+        private AudioManager _audioManager;
+
         [SerializeField] private ObjectPool _bulletPool;
         [SerializeField] private Transform _firePoint;
         [SerializeField] private float _fireRate = 1f;
@@ -13,6 +16,7 @@ namespace Patterns.Optimization.ObjectPool
         private void Awake()
         {
             _timer = _fireRate;
+            _audioManager = FindAnyObjectByType<AudioManager>();
         }
 
         private void Update()
@@ -29,6 +33,8 @@ namespace Patterns.Optimization.ObjectPool
                 bullet.tag = $"{gameObject.tag} Bullet";
 
                 ScoreManager.Instance.UpdateScore(10);
+
+                _audioManager.PlayFireSound();
 
                 _timer = _fireRate;
             }
