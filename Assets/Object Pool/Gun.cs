@@ -1,3 +1,4 @@
+using Patterns.Creational.Singleton;
 using UnityEngine;
 
 namespace Patterns.Optimization.ObjectPool
@@ -24,6 +25,9 @@ namespace Patterns.Optimization.ObjectPool
                 bullet.transform.rotation = _firePoint.rotation;
 
                 bullet.GetComponent<Bullet>().Init(_bulletPool);
+
+                ScoreManager.Instance.UpdateScore(10);
+
                 _timer = _fireRate;
             }
 
